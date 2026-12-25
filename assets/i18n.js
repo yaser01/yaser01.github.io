@@ -242,7 +242,7 @@ window.i18nData = {
     cat_desktop: "سطح المكتب",
     cat_bots: "البوتات وجمع البيانات",
     // Contact
-    contact_title: "احكِ لي ماذا تريد أن تبني",
+    contact_title: "أخبرني عن مشروعك",
     contact_sub: "توظيف أو مشروع جديد؟ تيليغرام والبريد يصلانني مباشرة.",
     contact_telegram: "راسلني على تيليغرام",
     contact_channel: "قناة المشاريع",
