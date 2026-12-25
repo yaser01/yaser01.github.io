@@ -38,7 +38,7 @@ window.i18nData = {
     years_opensource: "2021 to 2024",
     years_study: "2018 to now",
     // Asinnah
-    asinnah_role: "CTO & Software Engineer, April 2025 to now",
+    asinnah_role: "CTO & Software Engineer. Joined April 2025, CTO since January 2026",
     asinnah_lead: "I lead the technical decisions and build the backends. Every service ships through CI/CD with unit and end-to-end tests.",
     arch_label: "Asinnah Account signs users in to the Academy and the VPN. The VPN backend reaches its server managers through RabbitMQ.",
     arch_account: "Asinnah Account",
@@ -170,7 +170,7 @@ window.i18nData = {
     years_opensource: "2021 حتى 2024",
     years_study: "2018 حتى الآن",
     // Asinnah
-    asinnah_role: "المدير التقني ومهندس برمجيات، نيسان 2025 حتى الآن",
+    asinnah_role: "المدير التقني ومهندس برمجيات. انضممت في نيسان 2025، ومدير تقني منذ كانون الثاني 2026",
     asinnah_lead: "أقود القرارات التقنية وأبني أنظمة الـ Backend. كل خدمة تُنشر عبر CI/CD مع اختبارات Unit وE2E.",
     arch_label: "حساب أسنّة يسجّل الدخول إلى الأكاديمية والـ VPN. ويتواصل Backend الـ VPN مع مديري السيرفرات عبر RabbitMQ.",
     arch_account: "حساب أسنّة",
