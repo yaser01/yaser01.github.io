@@ -1,65 +1,44 @@
-# yaser01.github.io — Personal Portfolio
+# yaser01.dev
 
-Personal portfolio for Yasser — Backend Developer, Open Source Author, Telegram Bot Developer.
+Personal site of Yasser Milato, CTO & Software Engineer. English and Arabic, dark and light.
 
-Live at: **https://yaser01.github.io**
+Live at **https://yaser01.dev**. Plain HTML, CSS and JavaScript on GitHub Pages, with no build step: pushing to `main` updates the site.
 
----
-
-## Deploy to GitHub Pages
+## Run it locally
 
 ```bash
-git remote add origin https://github.com/yaser01/yaser01.github.io.git
-git branch -M main
-git push -u origin main
+python3 -m http.server 8000
 ```
 
-Then go to your repo → **Settings → Pages → Deploy from branch → main → / (root) → Save**.
+Then open http://localhost:8000.
 
-Your site will be live at `https://yaser01.github.io` within a few minutes.
-
----
-
-## Replace Avatar
-
-1. Add your photo as `assets/avatar.jpg`
-2. In `index.html`, find `src="assets/avatar.svg"` and change it to `src="assets/avatar.jpg"`
-
-## Add Your Logo
-
-Place your hexagon logo as `assets/logo.png` — it loads automatically. If missing, only the "yaser01" text shows.
-
-## Add Your CV
-
-- Place English CV as `assets/Yasser-Milato-en.pdf`
-- Place Arabic CV as `assets/Yasser-Milato-ar.pdf`
-
-The Download CV button switches between them automatically based on the selected language.
-
----
-
-## Update Content
-
-All text is in the `translations` object inside `index.html`'s `<script>` tag.
-
-- English: `translations.en`
-- Arabic:  `translations.ar`
-
-Each key maps to a `data-i18n` attribute in the HTML. Change the value in the JS object — the HTML updates automatically on page load and on language toggle.
-
----
-
-## File Structure
+## Files
 
 ```
-my-portfolio/
-├── index.html        # Single-page app + all JavaScript
-├── assets/
-│   ├── style.css     # All CSS
-│   ├── avatar.svg    # Placeholder — replace with avatar.jpg
-│   ├── logo.png      # Your hexagon logo (you provide)
-│   ├── Yasser-Milato-en.pdf  # English CV (you provide)
-│   └── Yasser-Milato-ar.pdf  # Arabic CV (you provide)
-├── README.md
-└── .nojekyll         # Required for GitHub Pages asset serving
+index.html                  the page, with its English text
+assets/i18n.js              all text, English and Arabic
+assets/style.css            styles; colours are at the top
+assets/main.js              language, theme, menu, dial, live GitHub numbers
+assets/portrait.webp        cut-out portrait in the hero
+assets/social-preview.png   image shown when the link is shared (1200 x 630)
+assets/fonts/               Inter and Cairo (SIL Open Font License)
+assets/Yasser-Milato-*.pdf  the CVs behind the download button
+assets/avatar.png, logo.png, logo_circular.png   originals the smaller images were made from
 ```
+
+## Change the text
+
+Each key in `assets/i18n.js` matches a `data-i18n` attribute in `index.html`. Change the text in both languages there, and the English text in `index.html` too, because that is what search engines and visitors without JavaScript see.
+
+## Update the career timeline
+
+- **Events under the dial:** `events` in `assets/i18n.js`, one per year and language. A year with no event shows the latest one before it.
+- **Rings:** the `data-from` and `data-to` attributes on each `.arc` in `index.html`, as decimal years. `2025.25` is April 2025, and `now` follows today's date. The rings appear twice, in the hero and beside the work.
+
+## Live numbers
+
+`main.js` reads downloads and stars of MKV Muxing Batch GUI from the GitHub API and keeps them for an hour. The numbers written in `index.html` and at the top of `main.js` are only shown if GitHub does not answer.
+
+## Replace the CVs
+
+Overwrite `assets/Yasser-Milato-en.pdf` and `assets/Yasser-Milato-ar.pdf`, keeping the names.
