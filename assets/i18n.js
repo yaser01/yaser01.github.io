@@ -90,7 +90,8 @@ window.i18nData = {
     bachelor_desc: "Homs University, software engineering, 2018 to 2023. My graduation project detects lung cancer in tissue images, with a Django backend and a ResNet‑50 model.",
     bachelor_stat: "accuracy of the lung cancer model",
     contest_title: "Competitive programming",
-    contest_desc: "Qualified for ACPC 2019, the Arab and African collegiate contest. Also trained students at Homs University in algorithms and C++.",
+    contest_qualified: "Qualified for",
+    contest_desc: ", the Arab and African collegiate contest. Also trained students at Homs University in algorithms and C++.",
     contest_stat: "students trained",
     // Services and skills
     services_title: "What I can build for you",
@@ -222,7 +223,8 @@ window.i18nData = {
     bachelor_desc: "جامعة حمص، هندسة البرمجيات، 2018 حتى 2023. مشروع تخرجي يكشف سرطان الرئة من صور الأنسجة، بـ Backend من Django ونموذج ResNet‑50.",
     bachelor_stat: "دقة نموذج كشف سرطان الرئة",
     contest_title: "البرمجة التنافسية",
-    contest_desc: "تأهلت إلى ACPC 2019، مسابقة الجامعات العربية والأفريقية. ودرّبت طلاباً في جامعة حمص على الخوارزميات ولغة \u2066C++\u2069.",
+    contest_qualified: "تأهلت إلى",
+    contest_desc: "، مسابقة الجامعات العربية والأفريقية. ودرّبت طلاباً في جامعة حمص على الخوارزميات ولغة \u2066C++\u2069.",
     contest_stat: "طالباً درّبتهم",
     // Services and skills
     services_title: "ماذا أبني لك",
