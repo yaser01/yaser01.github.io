@@ -1,23 +1,50 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yasser Milato, CTO &amp; Software Engineer</title>
+  <meta name="description" content="Yasser Milato is CTO &amp; Software Engineer at Asinnah. He builds backends, desktop apps and Telegram bots, from the first design to deployment." />
   <meta name="theme-color" content="#08090f" />
-  <meta name="description" content="Yasser — Backend Developer, Open Source Author, Telegram Bot Developer" />
-  <meta property="og:title" content="Yasser | Backend Developer" />
-  <meta property="og:description" content="Building robust backends, open-source tools, and smart bots." />
-  <meta property="og:image" content="assets/logo.png" />
+  <link rel="canonical" href="https://yaser01.dev/" />
   <meta property="og:type" content="website" />
-  <title>Yasser | Backend Developer</title>
-  <link rel="icon" href="assets/logo_circular.png" type="image/png" />
+  <meta property="og:url" content="https://yaser01.dev/" />
+  <meta property="og:title" content="Yasser Milato, CTO &amp; Software Engineer" />
+  <meta property="og:description" content="I build backends, desktop apps and Telegram bots, from the first design to deployment." />
+  <meta property="og:image" content="https://yaser01.dev/assets/social-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Yasser Milato, CTO &amp; Software Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin />
+  <!-- Saved language and theme, applied before the first paint. Dark is the default. -->
+  <script>
+    try {
+      const root = document.documentElement;
+      if (localStorage.getItem('theme') === 'light') root.dataset.theme = 'light';
+      if (localStorage.getItem('lang') === 'ar') { root.lang = 'ar'; root.dir = 'rtl'; }
+    } catch (e) { /* storage is blocked: keep the defaults */ }
+  </script>
 
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/style.css" />
-  <script src="assets/i18n.js"></script>
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yasser Milato",
+    "alternateName": "ياسر ميلاتو",
+    "url": "https://yaser01.dev/",
+    "jobTitle": "CTO & Software Engineer",
+    "worksFor": { "@type": "Organization", "name": "Asinnah" },
+    "sameAs": ["https://github.com/yaser01", "https://t.me/yaser01"]
+  }
+  </script>
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VMWHMLD8XP"></script>
@@ -30,666 +57,346 @@
 </head>
 <body>
 
-  <!-- NAVBAR -->
-  <header id="navbar">
-    <nav class="nav-container">
-      <a href="#home" class="nav-logo">
-        <img src="assets/logo.png" alt="yaser01 logo" class="logo-img" onerror="this.style.display='none'" />
-        <span class="logo-text">yaser01</span>
+  <!-- Four rings, one per track. .g1 to .g4 light the ring that belongs to a track. -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="rings" viewBox="0 0 100 100">
+      <path style="stroke:var(--s1,var(--line));stroke-width:var(--w1,5)" d="M50 6L88.1 28L88.1 72L50 94L11.9 72L11.9 28Z"/>
+      <path style="stroke:var(--s2,var(--line));stroke-width:var(--w2,5)" d="M50 17L78.6 33.5L78.6 66.5L50 83L21.4 66.5L21.4 33.5Z"/>
+      <path style="stroke:var(--s3,var(--line));stroke-width:var(--w3,5)" d="M50 28L69.1 39L69.1 61L50 72L30.9 61L30.9 39Z"/>
+      <path style="stroke:var(--s4,var(--line));stroke-width:var(--w4,5)" d="M50 39L59.5 44.5L59.5 55.5L50 61L40.5 55.5L40.5 44.5Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#main" data-i18n="skip_link">Skip to content</a>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="wrap">
+      <a href="#home" class="logo">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43.2 4.2L61.7 27.8L50.5 55.6L20.8 59.8L2.3 36.2L13.5 8.4Z" fill="none" stroke="var(--ring)" stroke-width="2" opacity="0.55"/><path d="M36.3 9.9L53.3 24.7L49.0 46.8L27.7 54.1L10.7 39.3L15.0 17.2Z" fill="none" stroke="var(--ring)" stroke-width="2.6" opacity="0.8"/><path d="M32.0 17.0L45.0 24.5L45.0 39.5L32.0 47.0L19.0 39.5L19.0 24.5Z" fill="none" stroke="var(--ring)" stroke-width="3.4" opacity="1"/><path d="M29 27l-5 5 5 5M35 27l5 5-5 5" fill="none" stroke="var(--heading)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>yaser01</span>
       </a>
-      <ul class="nav-links">
-        <li><a href="#about"    data-i18n="nav_about">Who am I?</a></li>
-        <li><a href="#skills"   data-i18n="nav_skills">Skills</a></li>
-        <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
-        <li><a href="#contact"  data-i18n="nav_contact">Contact</a></li>
-      </ul>
-      <button id="lang-toggle" class="lang-btn" aria-label="Switch language">EN | عربي</button>
-    </nav>
+      <nav class="nav" id="nav" aria-label="Site sections" data-i18n-aria-label="nav_label">
+        <a href="#work" data-i18n="nav_work">Work</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <button class="icon-btn" id="lang-toggle" type="button" lang="ar">العربية</button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Light mode" data-i18n-aria-label="theme_to_light">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn burger" id="menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu" data-i18n-aria-label="menu_label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
 
-    <!-- HERO -->
-    <section id="home" class="hero">
-      <canvas id="particles-canvas"></canvas>
-      <div class="hero-content">
-        <h1 class="hero-name" data-i18n="hero_name">Yasser Milato</h1>
-        <p class="hero-role">
-          <span id="typewriter"></span><span class="cursor" aria-hidden="true">|</span>
-        </p>
-        <p class="hero-tagline" data-i18n="hero_tagline">Building robust backends, open-source tools, and smart bots.</p>
-        <div class="hero-ctas">
-          <a href="#projects" class="btn btn-primary" data-i18n="hero_cta_projects">View Projects</a>
-          <a href="assets/Yasser-Milato-en.pdf" class="btn btn-secondary cv-btn" data-i18n="hero_cta_cv" download>Download CV</a>
-          <a href="#contact"  class="btn btn-outline"  data-i18n="hero_cta_contact">Contact</a>
-        </div>
-        <div class="stats-row hero-stats">
-          <div class="stat-item" data-stat="stars">
-            <span class="stat-number" data-target="593">0</span><span class="stat-suffix">+</span>
-            <span class="stat-label" data-i18n="stat_stars">GitHub Stars</span>
-          </div>
-          <div class="stat-item" data-stat="downloads">
-            <span class="stat-number" data-target="53000">0</span><span class="stat-suffix">+</span>
-            <span class="stat-label" data-i18n="stat_downloads">Downloads</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="10">0</span><span class="stat-suffix">+</span>
-            <span class="stat-label" data-i18n="stat_bots">Telegram Bots</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number" data-target="4">0</span><span class="stat-suffix">+</span>
-            <span class="stat-label" data-i18n="stat_years">Years Exp</span>
-          </div>
+    <!-- HERO: one turn of a ring runs from 2018 to now. The lit part is when that track was active. -->
+    <section id="home" class="wrap hero">
+      <div class="hero-text">
+        <h1 data-i18n="hero_name">Yasser Milato</h1>
+        <p class="role" data-i18n="hero_role">CTO &amp; Software Engineer at Asinnah</p>
+        <p class="tagline" data-i18n="hero_tagline">I build backends, desktop apps and Telegram bots, from the first design to deployment.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#work" data-i18n="hero_cta_work">See my work</a>
+          <a class="btn" id="cv-link" href="assets/Yasser-Milato-en.pdf" download data-i18n="hero_cta_cv">Download CV</a>
         </div>
       </div>
-      <a href="#about" class="scroll-indicator" aria-label="Scroll to About">
-        <div class="chevron"></div>
-      </a>
+
+      <div class="hero-figure">
+        <div class="dial dial-main" id="dial">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
+            <g class="ring k1">
+              <path class="base" d="M300 38L526.9 169L526.9 431L300 562L73.1 431L73.1 169Z"/>
+              <path class="arc" pathLength="1" data-r="262" data-from="2025.25" data-to="now" d="M73.1 212.7L73.1 169L284.9 46.7"/>
+            </g>
+            <g class="ring k2">
+              <path class="base" d="M300 79L491.4 189.5L491.4 410.5L300 521L108.6 410.5L108.6 189.5Z"/>
+              <path class="arc" pathLength="1" data-r="221" data-from="2022" data-to="now" d="M363.8 484.2L300 521L108.6 410.5L108.6 189.5L287.2 86.4"/>
+            </g>
+            <g class="ring k3">
+              <path class="base" d="M300 120L455.9 210L455.9 390L300 480L144.1 390L144.1 210Z"/>
+              <path class="arc" pathLength="1" data-r="180" data-from="2021" data-to="2024.95" d="M455.9 390L300 480L144.1 390L144.1 276.0"/>
+            </g>
+            <g class="ring k4">
+              <path class="base" d="M300 161L420.4 230.5L420.4 369.5L300 439L179.6 369.5L179.6 230.5Z"/>
+              <path class="arc" pathLength="1" data-r="139" data-from="2018.14" data-to="2023.5" d="M311.2 167.5L420.4 230.5L420.4 369.5L300 439L219.7 392.7"/>
+              <path class="arc" pathLength="1" data-r="139" data-from="2024" data-to="now" d="M179.6 369.5L179.6 230.5L292 165.6"/>
+            </g>
+            <g class="hand">
+              <line x1="292.6" y1="176.3" x2="283.9" y2="31.3"/>
+              <circle class="grab" cx="283.9" cy="31.3" r="34"/>
+              <circle class="knob" cx="283.9" cy="31.3" r="12"/>
+            </g>
+          </svg>
+          <div class="portrait"><img src="assets/portrait.webp" width="540" height="668" fetchpriority="high" alt="Yasser Milato" data-i18n-alt="photo_alt" /></div>
+          <span class="mark mark-start">2018</span>
+          <span class="mark mark-mid" data-third="1">2021</span>
+          <span class="mark mark-mid" data-third="2">2024</span>
+          <span class="mark mark-end" data-i18n="now">Now</span>
+        </div>
+        <div class="scrub">
+          <p class="event"><b id="event-year">2026</b> <span id="event-text">CTO &amp; Software Engineer at Asinnah</span></p>
+          <input id="year" type="range" min="2018" max="2026" value="2026" step="1" aria-label="Year" data-i18n-aria-label="year_label" />
+        </div>
+      </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <div class="about-grid animate-on-scroll">
-        <div class="about-avatar-wrap">
-          <img src="assets/avatar.png" alt="Yasser avatar" class="avatar-img" />
+    <nav class="wrap cards" aria-label="Work tracks" data-i18n-aria-label="tracks_label">
+      <a class="g1" href="#asinnah"><svg class="glyph" aria-hidden="true"><use href="#rings"/></svg><span><b data-i18n="track_asinnah">Asinnah</b> <span data-i18n="card_asinnah">860+ students in Asinnah Academy</span></span></a>
+      <a class="g2" href="#freelance"><svg class="glyph" aria-hidden="true"><use href="#rings"/></svg><span><b data-i18n="track_freelance">Freelance</b> <span data-i18n="card_freelance">10+ Telegram bots, desktop apps and APIs</span></span></a>
+      <a class="g3" href="#opensource"><svg class="glyph" aria-hidden="true"><use href="#rings"/></svg><span><b data-i18n="track_opensource">Open source</b> <span><bdi data-stat="downloads">71,171</bdi> <span data-plural="downloads">downloads of</span> <bdi class="name">MKV Muxing Batch GUI</bdi></span></span></a>
+      <a class="g4" href="#study"><svg class="glyph" aria-hidden="true"><use href="#rings"/></svg><span><b data-i18n="track_study">Study</b> <span data-i18n="card_study">Master’s in Web Sciences, in progress</span></span></a>
+    </nav>
+
+    <!-- WORK -->
+    <div id="work" class="work">
+      <div class="wrap">
+
+        <!-- Follows the reader on wide screens and lights the track being read -->
+        <div class="side" id="side" data-current="asinnah" aria-hidden="true">
+          <div class="dial">
+            <svg viewBox="0 0 600 600">
+              <g class="ring k1">
+                <path class="base" d="M300 38L526.9 169L526.9 431L300 562L73.1 431L73.1 169Z"/>
+                <path class="arc" pathLength="1" data-r="262" data-from="2025.25" data-to="now" d="M73.1 212.7L73.1 169L284.9 46.7"/>
+              </g>
+              <g class="ring k2">
+                <path class="base" d="M300 79L491.4 189.5L491.4 410.5L300 521L108.6 410.5L108.6 189.5Z"/>
+                <path class="arc" pathLength="1" data-r="221" data-from="2022" data-to="now" d="M363.8 484.2L300 521L108.6 410.5L108.6 189.5L287.2 86.4"/>
+              </g>
+              <g class="ring k3">
+                <path class="base" d="M300 120L455.9 210L455.9 390L300 480L144.1 390L144.1 210Z"/>
+                <path class="arc" pathLength="1" data-r="180" data-from="2021" data-to="2024.95" d="M455.9 390L300 480L144.1 390L144.1 276.0"/>
+              </g>
+              <g class="ring k4">
+                <path class="base" d="M300 161L420.4 230.5L420.4 369.5L300 439L179.6 369.5L179.6 230.5Z"/>
+                <path class="arc" pathLength="1" data-r="139" data-from="2018.14" data-to="2023.5" d="M311.2 167.5L420.4 230.5L420.4 369.5L300 439L219.7 392.7"/>
+                <path class="arc" pathLength="1" data-r="139" data-from="2024" data-to="now" d="M179.6 369.5L179.6 230.5L292 165.6"/>
+              </g>
+            </svg>
+            <div class="side-label">
+              <div data-for="asinnah"><b data-i18n="track_asinnah">Asinnah</b> <span data-i18n="years_asinnah">2025 to now</span></div>
+              <div data-for="freelance"><b data-i18n="track_freelance">Freelance</b> <span data-i18n="years_freelance">2022 to now</span></div>
+              <div data-for="opensource"><b data-i18n="track_opensource">Open source</b> <span data-i18n="years_opensource">2021 to 2024</span></div>
+              <div data-for="study"><b data-i18n="track_study">Study</b> <span data-i18n="years_study">2018 to now</span></div>
+            </div>
+          </div>
         </div>
-        <div class="about-text">
-          <h2 class="section-title" data-i18n="about_title">About Me</h2>
-          <p class="about-bio" data-i18n="about_bio">I'm a backend developer at Asinnah — a Syria-based software company building digital products including an online learning platform (Asinnah Academy), a VPN service, and ad management tools. I also freelance, specializing in Telegram bots and web scraping. I'm the creator of MKV Muxing Batch GUI — an open-source desktop app with 593+ GitHub stars and 53,000+ downloads.</p>
+
+        <div class="tracks">
+          <section class="track" id="asinnah">
+            <div class="track-head">
+              <svg class="glyph g1" aria-hidden="true"><use href="#rings"/></svg>
+              <h2 data-i18n="track_asinnah">Asinnah</h2>
+              <p class="muted" data-i18n="asinnah_role">CTO &amp; Software Engineer, April 2025 to now</p>
+              <p class="lead" data-i18n="asinnah_lead">I lead the technical decisions and build the backends. Every service ships through CI/CD with unit and end-to-end tests.</p>
+            </div>
+            <figure class="diagram">
+              <svg viewBox="0 0 380 292" role="img" aria-label="Asinnah Account signs users in to the Academy and the VPN. The VPN backend reaches its server managers through RabbitMQ." data-i18n-aria-label="arch_label">
+                <path class="link s1" pathLength="1" d="M190 50V74H95V98"/>
+                <path class="link s1" pathLength="1" d="M190 50V74H285V98"/>
+                <path class="link s2" pathLength="1" d="M285 142V170"/>
+                <path class="link s3" pathLength="1" d="M285 214V242"/>
+                <rect class="box-main" x="110" y="6" width="160" height="44" rx="9"/><text class="on-main" x="190" y="33" data-i18n="arch_account">Asinnah Account</text>
+                <rect class="box" x="10" y="98" width="170" height="44" rx="9"/><text x="95" y="125" data-i18n="arch_academy">Academy backend</text>
+                <rect class="box" x="200" y="98" width="170" height="44" rx="9"/><text x="285" y="125" data-i18n="arch_vpn">VPN backend</text>
+                <rect class="box" x="200" y="170" width="170" height="44" rx="9"/><text x="285" y="197">RabbitMQ</text>
+                <rect class="box" x="200" y="242" width="170" height="44" rx="9"/><text x="285" y="269" data-i18n="arch_managers">Server managers</text>
+              </svg>
+            </figure>
+            <article class="item">
+              <div>
+                <h3 data-i18n="academy_title">Asinnah Academy</h3>
+                <p data-i18n="academy_desc">An online course platform. I built the backend for its courses, modules and content.</p>
+                <p class="tags" dir="ltr">FastAPI, PostgreSQL, SQLAlchemy, Docker</p>
+                <p class="links"><a href="https://academy.asinnah.com" target="_blank" rel="noopener" data-i18n="academy_link">Visit the academy</a></p>
+              </div>
+              <p class="figure"><b><bdi dir="ltr">860+</bdi></b> <span data-i18n="academy_stat">students in the Academy</span></p>
+            </article>
+            <article class="item">
+              <div>
+                <h3 data-i18n="vpn_title">Asinnah VPN</h3>
+                <p data-i18n="vpn_desc">A VPN service with apps for Windows, Linux and Android. I built the backend and the server managers.</p>
+                <p class="tags" dir="ltr">RabbitMQ, WireGuard, OpenVPN</p>
+                <p class="links"><a href="https://vpn.asinnah.com/" target="_blank" rel="noopener" data-i18n="vpn_link">Visit the VPN</a></p>
+              </div>
+            </article>
+            <article class="item">
+              <div>
+                <h3 data-i18n="account_title">Asinnah Account</h3>
+                <p data-i18n="account_desc">The OAuth service behind both: one account for the Academy and the VPN.</p>
+                <p class="tags" dir="ltr">OAuth</p>
+                <p class="links"><a href="https://account.asinnah.com/ar" target="_blank" rel="noopener" data-i18n="account_link">Open the sign-in page</a></p>
+              </div>
+            </article>
+          </section>
+
+          <section class="track" id="freelance">
+            <div class="track-head">
+              <svg class="glyph g2" aria-hidden="true"><use href="#rings"/></svg>
+              <h2 data-i18n="track_freelance">Freelance</h2>
+              <p class="muted" data-i18n="freelance_role">Software developer, January 2022 to now</p>
+              <p class="lead" data-i18n="freelance_lead">I build bots, desktop apps and APIs for clients in online retail and legal services.</p>
+            </div>
+            <article class="item">
+              <div>
+                <h3 data-i18n="bots_title">Telegram bots</h3>
+                <p data-i18n="bots_desc">Bots for stores, Islamic tools, automation and group moderation, connected to databases and payment gateways.</p>
+                <p class="tags" dir="ltr">aiogram, Telethon, PostgreSQL</p>
+                <p class="links">
+                  <a href="https://t.me/QuranCompletionBot" target="_blank" rel="noopener" data-i18n="bot_quran">Quran completion</a>
+                  <a href="https://t.me/GoldZakatBot" target="_blank" rel="noopener" data-i18n="bot_gold">Gold zakat</a>
+                  <a href="https://t.me/Mofarighbot" target="_blank" rel="noopener" data-i18n="bot_mofarigh">YouTube captions</a>
+                  <a href="https://t.me/Armor_Services_Bot" target="_blank" rel="noopener" data-i18n="bot_armor">Services</a>
+                </p>
+              </div>
+              <p class="figure"><b><bdi dir="ltr">10+</bdi></b> <span data-i18n="bots_stat">Telegram bots built</span></p>
+            </article>
+            <article class="item">
+              <div>
+                <h3 data-i18n="forms_title">Immigration form filler</h3>
+                <p data-i18n="forms_desc">A Windows app for SALMAN Immigration. It fills USCIS forms, checks the data as you type and exports PDF.</p>
+                <p class="tags" dir="ltr">Python, PySide6, PyMuPDF</p>
+              </div>
+              <p class="figure"><b>3</b> <span data-i18n="forms_stat">USCIS form types filled</span></p>
+            </article>
+            <article class="item">
+              <div>
+                <h3 data-i18n="apis_title">APIs for client platforms</h3>
+                <p data-i18n="apis_desc">FastAPI endpoints that connect retail and legal service systems.</p>
+                <p class="tags" dir="ltr">FastAPI, Docker, CI/CD</p>
+              </div>
+            </article>
+          </section>
+
+          <section class="track" id="opensource">
+            <div class="track-head">
+              <svg class="glyph g3" aria-hidden="true"><use href="#rings"/></svg>
+              <h2 data-i18n="track_opensource">Open source</h2>
+              <p class="muted" data-i18n="opensource_role">Personal project, 2021 to 2024</p>
+              <p class="lead" data-i18n="opensource_lead">A desktop app I designed, built and released on my own.</p>
+            </div>
+            <article class="item">
+              <div>
+                <h3><bdi>MKV Muxing Batch GUI</bdi></h3>
+                <p data-i18n="mkv_desc">Adds subtitles, audio, chapters and attachments to whole batches of videos at once. Runs on Windows and Linux.</p>
+                <p class="tags" dir="ltr">Python, PySide6, MKVToolNix</p>
+                <p class="links"><a href="https://github.com/yaser01/mkv-muxing-batch-gui" target="_blank" rel="noopener" data-i18n="mkv_link">View on GitHub</a></p>
+              </div>
+              <!-- Fallback numbers. main.js replaces them with the live ones from the GitHub API. -->
+              <div class="figures">
+                <p class="figure"><b><bdi data-stat="downloads" dir="ltr">71,171</bdi></b> <span><span data-plural="downloads">downloads of</span> <bdi class="name">MKV Muxing Batch GUI</bdi> <span data-i18n="mkv_from">from GitHub</span></span></p>
+                <p class="figure"><b><bdi data-stat="stars" dir="ltr">671</bdi></b> <span data-plural="stars">GitHub stars</span></p>
+              </div>
+            </article>
+            <figure class="diagram">
+              <svg class="mux" viewBox="0 0 560 270" role="img" aria-label="Video, audio, subtitles and attachments merge into one MKV file." data-i18n-aria-label="mux_label">
+                <path class="link m1" pathLength="1" d="M140 40C250 40 270 133 380 133"/>
+                <rect class="box" x="0" y="18" width="140" height="44" rx="8"/><text x="70" y="45" data-i18n="mux_video">Video</text>
+                <path class="link m2" pathLength="1" d="M140 102C250 102 270 133 380 133"/>
+                <rect class="box" x="0" y="80" width="140" height="44" rx="8"/><text x="70" y="107" data-i18n="mux_audio">Audio</text>
+                <path class="link m3" pathLength="1" d="M140 164C250 164 270 133 380 133"/>
+                <rect class="box" x="0" y="142" width="140" height="44" rx="8"/><text x="70" y="169" data-i18n="mux_subtitles">Subtitles</text>
+                <path class="link m4" pathLength="1" d="M140 226C250 226 270 133 380 133"/>
+                <rect class="box" x="0" y="204" width="140" height="44" rx="8"/><text x="70" y="231" data-i18n="mux_attachments">Attachments</text>
+                <rect class="box-main" x="380" y="93" width="180" height="80" rx="12"/><text class="on-main file" x="470" y="140">movie.mkv</text>
+              </svg>
+            </figure>
+          </section>
+
+          <section class="track" id="study">
+            <div class="track-head">
+              <svg class="glyph g4" aria-hidden="true"><use href="#rings"/></svg>
+              <h2 data-i18n="track_study">Study</h2>
+              <p class="muted" data-i18n="study_role">Homs University, then Syrian Virtual University</p>
+              <p class="lead" data-i18n="study_lead">Software engineering, competitive programming, and now web sciences.</p>
+            </div>
+            <article class="item">
+              <div>
+                <h3 data-i18n="master_title">Master’s in Web Sciences</h3>
+                <p data-i18n="master_desc">Syrian Virtual University, 2024 to now.</p>
+              </div>
+            </article>
+            <article class="item">
+              <div>
+                <h3 data-i18n="bachelor_title">Bachelor’s in Informatics Engineering</h3>
+                <p data-i18n="bachelor_desc">Homs University, software engineering, 2018 to 2023. My graduation project detects lung cancer in tissue images, with a Django backend and a ResNet‑50 model.</p>
+                <p class="tags" dir="ltr">Django, TensorFlow</p>
+              </div>
+              <p class="figure"><b><bdi dir="ltr">92%</bdi></b> <span data-i18n="bachelor_stat">accuracy of the lung cancer model</span></p>
+            </article>
+            <article class="item">
+              <div>
+                <h3 data-i18n="contest_title">Competitive programming</h3>
+                <p data-i18n="contest_desc">Qualified for ACPC 2019, the Arab and African collegiate contest. Also trained students at Homs University in algorithms and C++.</p>
+              </div>
+              <p class="figure"><b><bdi dir="ltr">30+</bdi></b> <span data-i18n="contest_stat">students trained</span></p>
+            </article>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="band">
+      <div class="wrap split">
+        <h2 data-i18n="services_title">What I can build for you</h2>
+        <div class="services">
+          <div><h3 data-i18n="srv1_title">Backends and APIs</h3><p data-i18n="srv1_desc">REST APIs with FastAPI and PostgreSQL, sign-in, tests and Docker deployment.</p></div>
+          <div><h3 data-i18n="srv2_title">Telegram bots</h3><p data-i18n="srv2_desc">Stores, payments, moderation and automation, connected to your database.</p></div>
+          <div><h3 data-i18n="srv3_title">Desktop apps</h3><p data-i18n="srv3_desc">Cross-platform Qt apps with PDF output and ready-made installers.</p></div>
+          <div><h3 data-i18n="srv4_title">Scraping and automation</h3><p data-i18n="srv4_desc">Collect data and run browser workflows, from one script to many steps.</p></div>
         </div>
       </div>
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="section">
-      <h2 class="section-title centered animate-on-scroll" data-i18n="skills_title">Skills &amp; Stack</h2>
-      <div class="skills-grid">
-
-        <div class="skill-card" data-dir="tl">
-          <div class="skill-card-bg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8l2 2-2 2M11 12h4"/></svg>
-          </div>
-          <div class="skill-card-head">
-            <div class="skill-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8l2 2-2 2M11 12h4"/></svg>
-            </div>
-            <div class="skill-card-meta">
-              <h3 data-i18n="cat_backend">Backend</h3>
-            </div>
-          </div>
-          <div class="badge-cluster">
-            <span class="badge">Python</span>
-            <span class="badge">FastAPI</span>
-            <span class="badge">SQLAlchemy</span>
-            <span class="badge">PostgreSQL</span>
-            <span class="badge">REST APIs</span>
-            <span class="badge">Pydantic</span>
-            <span class="badge">Alembic</span>
-            <span class="badge">JWT</span>
-            <span class="badge">Redis</span>
-            <span class="badge">Celery</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-dir="tr">
-          <div class="skill-card-bg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          </div>
-          <div class="skill-card-head">
-            <div class="skill-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            </div>
-            <div class="skill-card-meta">
-              <h3 data-i18n="cat_devops">DevOps &amp; Tools</h3>
-            </div>
-          </div>
-          <div class="badge-cluster">
-            <span class="badge">Docker</span>
-            <span class="badge">Git</span>
-            <span class="badge">Linux</span>
-            <span class="badge">GitHub Actions</span>
-            <span class="badge">GitLab CI</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-dir="bl">
-          <div class="skill-card-bg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8M12 18v2"/><circle cx="8" cy="11" r="1.5"/><circle cx="12" cy="11" r="1.5"/><circle cx="16" cy="11" r="1.5"/></svg>
-          </div>
-          <div class="skill-card-head">
-            <div class="skill-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8M12 18v2"/><circle cx="8" cy="11" r="1.5"/><circle cx="12" cy="11" r="1.5"/><circle cx="16" cy="11" r="1.5"/></svg>
-            </div>
-            <div class="skill-card-meta">
-              <h3 data-i18n="cat_desktop">Desktop</h3>
-            </div>
-          </div>
-          <div class="badge-cluster">
-            <span class="badge">Qt</span>
-            <span class="badge">PySide6</span>
-            <span class="badge">PyInstaller</span>
-          </div>
-        </div>
-
-        <div class="skill-card" data-dir="br">
-          <div class="skill-card-bg" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8"><path d="M12 2a2 2 0 0 1 2 2v1H10V4a2 2 0 0 1 2-2z"/><rect x="4" y="5" width="16" height="13" rx="2"/><circle cx="9" cy="11" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="1.5" fill="currentColor" stroke="none"/><path d="M8 17v1M16 17v1"/><path d="M9 14h6"/></svg>
-          </div>
-          <div class="skill-card-head">
-            <div class="skill-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2a2 2 0 0 1 2 2v1H10V4a2 2 0 0 1 2-2z"/><rect x="4" y="5" width="16" height="13" rx="2"/><circle cx="9" cy="11" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="1.5" fill="currentColor" stroke="none"/><path d="M8 17v1M16 17v1"/><path d="M9 14h6"/></svg>
-            </div>
-            <div class="skill-card-meta">
-              <h3 data-i18n="cat_bots">Bots &amp; Automation</h3>
-            </div>
-          </div>
-          <div class="badge-cluster">
-            <span class="badge">aiogram</span>
-            <span class="badge">Telethon</span>
-            <span class="badge">BeautifulSoup</span>
-            <span class="badge">Playwright</span>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="skills-divider animate-on-scroll"></div>
-      <h3 class="skills-subheading centered animate-on-scroll" data-i18n="services_title">What Can I Do?</h3>
-      <div class="services-grid">
-
-        <div class="service-card animate-on-scroll" style="transition-delay:0ms">
-          <div class="service-card-head">
-            <div class="service-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8l2 2-2 2M11 12h4"/></svg>
-            </div>
-            <h3 data-i18n="srv1_title">Backend &amp; API Development</h3>
-          </div>
-          <p data-i18n="srv1_desc">Scalable REST APIs and backend systems with FastAPI, SQLAlchemy, and PostgreSQL. Authentication, Docker deployment, and clean architecture.</p>
-        </div>
-
-        <div class="service-card animate-on-scroll" style="transition-delay:80ms">
-          <div class="service-card-head">
-            <div class="service-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.247-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 14.053l-2.95-.924c-.642-.2-.655-.642.134-.953l11.549-4.453c.537-.194 1.006.131.659.524z"/></svg>
-            </div>
-            <h3 data-i18n="srv2_title">Telegram Bot Development</h3>
-          </div>
-          <p data-i18n="srv2_desc">Custom Telegram bots for any use case — e-commerce, Islamic tools, automation, and moderation. Built with aiogram and Telethon.</p>
-        </div>
-
-        <div class="service-card animate-on-scroll" style="transition-delay:160ms">
-          <div class="service-card-head">
-            <div class="service-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8M12 18v2"/><circle cx="8" cy="11" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="11" r="1.2" fill="currentColor" stroke="none"/></svg>
-            </div>
-            <h3 data-i18n="srv3_title">Desktop App Development</h3>
-          </div>
-          <p data-i18n="srv3_desc">Cross-platform desktop apps with Qt and PySide6 — professional UI, PDF generation, data persistence, and packaged installers.</p>
-        </div>
-
-        <div class="service-card animate-on-scroll" style="transition-delay:240ms">
-          <div class="service-card-head">
-            <div class="service-icon-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-            </div>
-            <h3 data-i18n="srv4_title">Web Scraping &amp; Automation</h3>
-          </div>
-          <p data-i18n="srv4_desc">Automated data collection and browser automation using BeautifulSoup and Playwright — from simple scrapers to complex multi-step workflows.</p>
-        </div>
-
-      </div>
+    <section id="skills" class="wrap split section">
+      <h2 data-i18n="skills_title">Skills</h2>
+      <dl class="skills">
+        <div><dt data-i18n="cat_languages">Languages</dt><dd><bdi>Python, C#, C++</bdi></dd></div>
+        <div><dt data-i18n="cat_backend">Backend</dt><dd><bdi>FastAPI, Django, .NET Framework, SQLAlchemy, Pydantic, Celery</bdi></dd></div>
+        <div><dt data-i18n="cat_data">Data</dt><dd><bdi>PostgreSQL, SQL, Redis, Alembic</bdi></dd></div>
+        <div><dt data-i18n="cat_delivery">Delivery</dt><dd><bdi>Docker, Git, Linux, GitHub Actions, GitLab CI</bdi></dd></div>
+        <div><dt data-i18n="cat_desktop">Desktop</dt><dd><bdi>Qt, PySide6, PyInstaller</bdi></dd></div>
+        <div><dt data-i18n="cat_bots">Bots and scraping</dt><dd><bdi>aiogram, Telethon, Playwright, BeautifulSoup</bdi></dd></div>
+      </dl>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <h2 class="section-title centered animate-on-scroll" data-i18n="projects_title">Projects</h2>
-      <div class="projects-grid">
-
-        <!-- MKV Muxing — FEATURED (full-width) -->
-        <article class="project-card featured animate-on-scroll" style="transition-delay:0ms">
-          <div class="flagship-ribbon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span data-i18n="flagship_label">Flagship</span>
-          </div>
-          <div class="card-header">
-            <h3 class="card-title" data-i18n="p1_title">MKV Muxing Batch GUI</h3>
-            <span class="badge-type open-source" data-i18n="badge_opensource">Open Source</span>
-          </div>
-          <p class="card-desc" data-i18n="p1_desc">A cross-platform desktop application for batch muxing MKV files with subtitles, audio tracks, and attachments. My flagship open-source project with 593+ GitHub stars and 53,000+ downloads.</p>
-          <div class="live-stats-row">
-            <div class="live-stat-pill" data-mkv-stat="stars">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-              <span class="live-stat-num" data-target="593">0</span>
-              <span class="live-stat-label" data-i18n="stat_stars">GitHub Stars</span>
-            </div>
-            <div class="live-stat-pill" data-mkv-stat="downloads">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span class="live-stat-num" data-target="53000">0</span>
-              <span class="live-stat-label" data-i18n="stat_downloads">Downloads</span>
-            </div>
-          </div>
-          <div class="card-tags">
-            <span class="tag">Python</span>
-            <span class="tag">PySide6</span>
-            <span class="tag">MKVToolNix</span>
-          </div>
-          <div class="card-links">
-            <a href="https://github.com/yaser01/mkv-muxing-batch-gui" class="btn btn-sm btn-primary" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </article>
-
-        <!-- USCIS Form Filler -->
-        <article class="project-card animate-on-scroll" style="transition-delay:100ms">
-          <div class="card-header">
-            <h3 class="card-title" data-i18n="p2_title">USCIS Form Filler</h3>
-            <span class="badge-type freelance" data-i18n="badge_freelance">Freelance</span>
-          </div>
-          <p class="card-desc" data-i18n="p2_desc">A professional Windows desktop application that streamlines filling USCIS immigration forms (I-90, I-485, I-912). Features real-time validation, PDF export, data persistence with .usform files, and a modern Qt interface. Built for immigration attorneys, legal professionals, and consultants.</p>
-          <div class="card-tags">
-            <span class="tag">Python</span>
-            <span class="tag">PySide6</span>
-            <span class="tag">Qt</span>
-            <span class="tag">PyMuPDF</span>
-            <span class="tag">PyInstaller</span>
-          </div>
-          <div class="card-links">
-            <span class="badge-private" data-i18n="badge_private">Private</span>
-          </div>
-        </article>
-
-        <!-- Asinnah Academy -->
-        <article class="project-card animate-on-scroll" style="transition-delay:200ms">
-          <div class="card-header">
-            <h3 class="card-title" data-i18n="p3_title">Asinnah Learning Platform</h3>
-            <span class="badge-type work" data-i18n="badge_work">Work</span>
-          </div>
-          <p class="card-desc" data-i18n="p3_desc">Backend for Asinnah Academy — a full-featured online learning platform serving 450+ students. Includes course management, content APIs, user authentication, and module hierarchy systems.</p>
-          <div class="card-tags">
-            <span class="tag">FastAPI</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">SQLAlchemy</span>
-            <span class="tag">Docker</span>
-          </div>
-          <div class="card-links">
-            <a href="https://academy.asinnah.com" class="btn btn-sm btn-outline" target="_blank" rel="noopener" data-i18n="link_live">Live</a>
-          </div>
-        </article>
-
-        <!-- Telegram Bots -->
-        <article class="project-card animate-on-scroll" style="transition-delay:300ms">
-          <div class="card-header">
-            <h3 class="card-title" data-i18n="p4_title">Telegram Bots (Freelance)</h3>
-            <span class="badge-type freelance" data-i18n="badge_freelance">Freelance</span>
-          </div>
-          <p class="card-desc" data-i18n="p4_desc">10+ custom Telegram bots built for diverse clients — covering e-commerce, Islamic tools, automation, and group moderation.</p>
-          <div class="bot-links">
-            <a href="https://t.me/QuranCompletionBot" target="_blank" rel="noopener" data-i18n="bot_quran">Quran Completion</a>
-            <a href="https://t.me/GoldZakatBot"       target="_blank" rel="noopener" data-i18n="bot_gold">Gold Zakat Calculator</a>
-            <a href="https://t.me/Mofarighbot"        target="_blank" rel="noopener" data-i18n="bot_mofarigh">Free-Time Suggester</a>
-            <a href="https://t.me/Armor_Services_Bot" target="_blank" rel="noopener" data-i18n="bot_armor">Armor Services</a>
-          </div>
-          <div class="card-tags">
-            <span class="tag">Python</span>
-            <span class="tag">aiogram</span>
-            <span class="tag">Telethon</span>
-            <span class="tag">PostgreSQL</span>
-          </div>
-          <div class="card-links">
-            <a href="https://t.me/yaser01_projects" class="btn btn-sm btn-outline" target="_blank" rel="noopener" data-i18n="link_channel">Channel</a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section">
-      <h2 class="section-title centered animate-on-scroll" data-i18n="contact_title">Let's Connect</h2>
-      <p class="contact-sub centered animate-on-scroll" data-i18n="contact_sub">Find me on the platforms below</p>
-      <div class="contact-list animate-on-scroll">
-        <a href="https://github.com/yaser01" class="cli" target="_blank" rel="noopener">
-          <div class="cli-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          </div>
-          <div class="cli-text">
-            <span class="cli-platform">GitHub</span>
-            <span class="cli-handle">yaser01</span>
-          </div>
-          <svg class="cli-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-        </a>
-
-        <a href="https://t.me/yaser01" class="cli" target="_blank" rel="noopener">
-          <div class="cli-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.247-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 14.053l-2.95-.924c-.642-.2-.655-.642.134-.953l11.549-4.453c.537-.194 1.006.131.659.524z"/></svg>
-          </div>
-          <div class="cli-text">
-            <span class="cli-platform">Telegram</span>
-            <span class="cli-handle">@yaser01</span>
-          </div>
-          <svg class="cli-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-        </a>
-
-        <a href="mailto:yasser.milato@gmail.com" class="cli">
-          <div class="cli-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          </div>
-          <div class="cli-text">
-            <span class="cli-platform">Email</span>
-            <span class="cli-handle">yasser.milato@gmail.com</span>
-          </div>
-          <svg class="cli-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-        </a>
-
-        <a href="https://t.me/yaser01_projects" class="cli" target="_blank" rel="noopener">
-          <div class="cli-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.247-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 14.053l-2.95-.924c-.642-.2-.655-.642.134-.953l11.549-4.453c.537-.194 1.006.131.659.524z"/></svg>
-          </div>
-          <div class="cli-text">
-            <span class="cli-platform" data-i18n="contact_channel">Projects Channel</span>
-            <span class="cli-handle">Yasser Space</span>
-          </div>
-          <svg class="cli-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-        </a>
+    <!-- CONTACT: the rings twist back into the logo -->
+    <section id="contact" class="contact">
+      <svg viewBox="0 0 600 600" aria-hidden="true">
+        <path style="--turn:-30deg;--i:0" d="M447.5 44.5L595 300L447.5 555.5L152.5 555.5L5 300L152.5 44.5Z"/>
+        <path style="--turn:-23deg;--i:1" d="M394.5 77.3L540.1 270.5L445.6 493.2L205.5 522.7L59.9 329.5L154.4 106.8Z"/>
+        <path style="--turn:-16deg;--i:2" d="M354.7 109.3L492.5 252L437.8 442.7L245.3 490.7L107.5 348L162.2 157.3Z"/>
+        <path style="--turn:-9deg;--i:3" d="M325.4 139.3L451.9 241.7L426.4 402.4L274.6 460.7L148.1 358.3L173.6 197.6Z"/>
+        <path style="--turn:-2deg;--i:4" d="M304.7 166.7L417.8 237.4L413.1 370.7L295.3 433.3L182.2 362.6L186.9 229.3Z"/>
+        <path style="--turn:5deg;--i:5" d="M290.5 191L389.6 237.3L399.1 346.2L309.5 409L210.4 362.7L200.9 253.8Z"/>
+        <path style="--turn:12deg;--i:6" d="M281.4 212.3L366.6 240L385.3 327.7L318.6 387.7L233.4 360L214.7 272.3Z"/>
+        <path style="--turn:19deg;--i:7" d="M276.1 230.5L348.2 244.5L372.2 314L323.9 369.5L251.8 355.5L227.8 286Z"/>
+      </svg>
+      <div class="wrap">
+        <h2 data-i18n="contact_title">Tell me what you want to build</h2>
+        <p data-i18n="contact_sub">Hiring or starting a project? Telegram and email both reach me directly.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://t.me/yaser01" target="_blank" rel="noopener" data-i18n="contact_telegram">Message me on Telegram</a>
+          <a class="btn" href="mailto:yasser.milato@gmail.com" dir="ltr">yasser.milato@gmail.com</a>
+          <a class="btn" href="https://github.com/yaser01" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://t.me/yaser01_projects" target="_blank" rel="noopener" data-i18n="contact_channel">Projects channel</a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer id="footer">
-    <div class="footer-container">
-      <span class="footer-copy">&copy; <span id="footer-year"></span> Yasser</span>
-      <nav class="footer-nav" aria-label="Footer navigation">
-        <a href="#about"    data-i18n="nav_about">About</a>
-        <a href="#skills"   data-i18n="nav_skills">Skills</a>
-        <a href="#projects" data-i18n="nav_projects">Projects</a>
-        <a href="#contact"  data-i18n="nav_contact">Contact</a>
-      </nav>
-    </div>
+  <footer class="footer">
+    <div class="wrap">&copy; <span id="footer-year">2026</span> <span data-i18n="hero_name">Yasser Milato</span></div>
   </footer>
 
-  <script>
-  // ── i18n ──────────────────────────────────────────────────────────────────
-  let currentLang = 'en';
-
-  function applyTranslations(lang) {
-    const t = window.i18nData[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir  = lang === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.dataset.i18n;
-      if (t[key] !== undefined) el.textContent = t[key];
-    });
-    const cvBtn = document.querySelector('.cv-btn');
-    if (cvBtn) cvBtn.href = lang === 'ar' ? 'assets/Yasser-Milato-ar.pdf' : 'assets/Yasser-Milato-en.pdf';
-    typewriterLang = lang;
-    typewriterIndex = 0;
-    typewriterCharIndex = 0;
-    typewriterDeleting = false;
-    clearTimeout(typewriterTimeout);
-    typewriterEl.textContent = '';
-    typeNext();
-  }
-
-  document.getElementById('lang-toggle').addEventListener('click', () => {
-    const next = currentLang === 'en' ? 'ar' : 'en';
-    document.body.style.opacity = '0';
-    document.body.style.transition = 'opacity 0.1s ease';
-    setTimeout(() => {
-      currentLang = next;
-      applyTranslations(next);
-      document.body.style.opacity = '1';
-      document.body.style.transition = 'opacity 0.2s ease';
-    }, 100);
-  });
-
-  // ── Typewriter ───────────────────────────────────────────────────────────
-  const typewriterEl = document.getElementById('typewriter');
-  let typewriterLang      = 'en';
-  let typewriterIndex     = 0;
-  let typewriterCharIndex = 0;
-  let typewriterDeleting  = false;
-  let typewriterTimeout   = null;
-
-  function typeNext() {
-    const roles   = window.i18nData.typewriter[typewriterLang];
-    const current = roles[typewriterIndex % roles.length];
-    if (!typewriterDeleting) {
-      typewriterEl.textContent = current.slice(0, ++typewriterCharIndex);
-      if (typewriterCharIndex === current.length) {
-        typewriterDeleting = true;
-        typewriterTimeout = setTimeout(typeNext, 2000);
-        return;
-      }
-    } else {
-      typewriterEl.textContent = current.slice(0, --typewriterCharIndex);
-      if (typewriterCharIndex === 0) {
-        typewriterDeleting = false;
-        typewriterIndex++;
-      }
-    }
-    typewriterTimeout = setTimeout(typeNext, typewriterDeleting ? 40 : 80);
-  }
-
-  // ── Canvas Particles ─────────────────────────────────────────────────────
-  (function () {
-    const canvas = document.getElementById('particles-canvas');
-    const ctx    = canvas.getContext('2d');
-    const MAX    = 80;
-    const DIST   = 130;
-    let particles = [];
-    let W, H;
-
-    function resize() {
-      W = canvas.width  = canvas.offsetWidth;
-      H = canvas.height = canvas.offsetHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    function rand(a, b) { return Math.random() * (b - a) + a; }
-    for (let i = 0; i < MAX; i++) {
-      particles.push({ x: rand(0,W), y: rand(0,H), vx: rand(-0.3,0.3), vy: rand(-0.3,0.3), r: rand(1,2.5) });
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > W) p.vx *= -1;
-        if (p.y < 0 || p.y > H) p.vy *= -1;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(59,130,246,0.6)';
-        ctx.fill();
-        for (let j = i + 1; j < particles.length; j++) {
-          const q  = particles[j];
-          const dx = p.x - q.x, dy = p.y - q.y;
-          const d  = Math.sqrt(dx*dx + dy*dy);
-          if (d < DIST) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(59,130,246,${0.15*(1-d/DIST)})`;
-            ctx.lineWidth   = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
-      requestAnimationFrame(draw);
-    }
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
-  })();
-
-  // ── Navbar: frosted glass on scroll ─────────────────────────────────────
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-  }, { passive: true });
-
-  // ── Active nav highlight ─────────────────────────────────────────────────
-  const sections   = document.querySelectorAll('main > section[id]');
-  const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        navAnchors.forEach(a =>
-          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id)
-        );
-      }
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  sections.forEach(s => sectionObserver.observe(s));
-
-  // ── Smooth scroll ────────────────────────────────────────────────────────
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
-      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    });
-  });
-
-  // ── Footer year ──────────────────────────────────────────────────────────
-  document.getElementById('footer-year').textContent = new Date().getFullYear();
-
-  // ── Scroll-in animations ─────────────────────────────────────────────────
-  const animObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.animate-on-scroll').forEach(el => animObserver.observe(el));
-
-  // ── Skill card entrance + badge cascade ──────────────────────────────────
-  const dirMap = { tl: [-28,-20], tr: [28,-20], bl: [-28,20], br: [28,20] };
-  document.querySelectorAll('.skill-card').forEach(card => {
-    const [tx, ty] = dirMap[card.dataset.dir] || [0, 20];
-    card.style.transform = `translate(${tx}px,${ty}px)`;
-    card.style.opacity   = '0';
-  });
-  const skillCardObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const card = entry.target;
-      card.style.transition = 'opacity 0.55s ease, transform 0.55s ease, box-shadow 0.3s ease, border-color 0.3s ease';
-      card.style.opacity    = '1';
-      card.style.transform  = 'translate(0,0)';
-      setTimeout(() => {
-        card.querySelectorAll('.badge').forEach((b, i) => {
-          setTimeout(() => b.classList.add('visible'), i * 65);
-        });
-      }, 260);
-      skillCardObserver.unobserve(card);
-    });
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.skill-card').forEach(c => skillCardObserver.observe(c));
-
-  // ── Stat counters + live GitHub stats ───────────────────────────────────
-  const STATS_CACHE_KEY = 'yaser01_gh_stats_v1';
-  const STATS_CACHE_TTL = 60 * 60 * 1000; // 1h
-  const GH_USER = 'yaser01';
-  const GH_FLAGSHIP_REPO = 'mkv-muxing-batch-gui';
-
-  function animateCounter(el) {
-    const target = parseInt(el.dataset.target, 10) || 0;
-    const duration = 1500;
-    const step = target / (duration / 16);
-    let current = 0;
-    if (el._counterTimer) clearInterval(el._counterTimer);
-    el._counterTimer = setInterval(() => {
-      current = Math.min(current + step, target);
-      el.textContent = current >= 1000
-        ? Math.floor(current / 1000) + 'K'
-        : Math.floor(current).toString();
-      if (current >= target) clearInterval(el._counterTimer);
-    }, 16);
-  }
-
-  function applyStat(key, value) {
-    const targets = [
-      document.querySelector(`.hero-stats [data-stat="${key}"] .stat-number`),
-    ];
-    targets.forEach(item => {
-      if (!item) return;
-      const prev = parseInt(item.dataset.target, 10) || 0;
-      item.dataset.target = value;
-      if (value !== prev && item._animated) animateCounter(item);
-    });
-  }
-  function applyMkvStat(key, value) {
-    const item = document.querySelector(`[data-mkv-stat="${key}"] .live-stat-num`);
-    if (!item) return;
-    const prev = parseInt(item.dataset.target, 10) || 0;
-    item.dataset.target = value;
-    if (value !== prev && item._animated) animateCounter(item);
-  }
-
-  function readCache() {
-    try { return JSON.parse(localStorage.getItem(STATS_CACHE_KEY) || 'null'); }
-    catch { return null; }
-  }
-  function writeCache(data) {
-    try { localStorage.setItem(STATS_CACHE_KEY, JSON.stringify({ ...data, timestamp: Date.now() })); }
-    catch {}
-  }
-
-  async function fetchLiveStats() {
-    const reposRes = await fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&type=owner`);
-    if (!reposRes.ok) throw new Error('repos');
-    const repos = await reposRes.json();
-    const nonForks = repos.filter(r => !r.fork);
-    const stars = nonForks.reduce((s, r) => s + (r.stargazers_count || 0), 0);
-    const mkvRepo = repos.find(r => r.name === GH_FLAGSHIP_REPO);
-    const mkvStars = mkvRepo ? (mkvRepo.stargazers_count || 0) : 0;
-
-    const relRes = await fetch(`https://api.github.com/repos/${GH_USER}/${GH_FLAGSHIP_REPO}/releases?per_page=100`);
-    if (!relRes.ok) throw new Error('releases');
-    const releases = await relRes.json();
-    const downloads = releases.reduce((sum, rel) =>
-      sum + (rel.assets || []).reduce((s, a) => s + (a.download_count || 0), 0), 0);
-
-    return { stars, downloads, mkvStars, mkvDownloads: downloads };
-  }
-
-  // 1) Apply cached values synchronously (before counter animation)
-  const cached = readCache();
-  if (cached) {
-    if (typeof cached.stars === 'number')        applyStat('stars', cached.stars);
-    if (typeof cached.downloads === 'number')    applyStat('downloads', cached.downloads);
-    if (typeof cached.mkvStars === 'number')     applyMkvStat('stars', cached.mkvStars);
-    if (typeof cached.mkvDownloads === 'number') applyMkvStat('downloads', cached.mkvDownloads);
-  }
-
-  // 2) Observe counter containers → animate once visible
-  const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll('.stat-number, .live-stat-num').forEach(el => {
-          el._animated = true;
-          animateCounter(el);
-        });
-        statObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.4 });
-  document.querySelectorAll('.stats-row, .live-stats-row').forEach(row => statObserver.observe(row));
-
-  // 3) Refresh from API in background (skip if cache is fresh)
-  const cacheFresh = cached && (Date.now() - (cached.timestamp || 0) < STATS_CACHE_TTL);
-  if (!cacheFresh) {
-    fetchLiveStats()
-      .then(fresh => {
-        console.log('[live-stats] fetched:', fresh);
-        writeCache(fresh);
-        applyStat('stars', fresh.stars);
-        applyStat('downloads', fresh.downloads);
-        applyMkvStat('stars', fresh.mkvStars);
-        applyMkvStat('downloads', fresh.mkvDownloads);
-      })
-      .catch(err => { console.warn('[live-stats] failed, keeping fallback:', err); });
-  }
-
-  applyTranslations('en');
-
-  </script>
 </body>
 </html>
