@@ -297,6 +297,91 @@
     });
   }
 
+  // ── How the MKV app works: plays once on arrival, and each step can be opened ──
+  if ('IntersectionObserver' in window) {
+    const mux = $('.mux');
+    const screen = $('.mux-screen');
+    const stage = $('.mux-stage');
+    const player = $('.mux-player');
+    const steps = $$('.mux-step');
+    const captions = $$('.mux-captions p');
+    const playButton = $('.mux-play');
+    $('.mux-controls').hidden = false;
+    let step = 4; // the markup shows the muxed files
+    let playing = false;
+    let paused = false;
+    let visible = false;
+
+    const renderPlayer = () => {
+      mux.classList.toggle('playing', playing);
+      mux.classList.toggle('held', paused || !visible || (step === steps.length && !playing));
+      const action = playing ? (paused ? 'play' : 'pause') : (step === steps.length ? 'replay' : 'play');
+      playButton.dataset.icon = action;
+      playButton.dataset.i18nAriaLabel = `mux_${action}`;
+      playButton.setAttribute('aria-label', text()[`mux_${action}`]);
+    };
+
+    const setStage = (n) => steps.forEach((_, i) => stage.classList.toggle(`s${i + 1}`, i < n));
+
+    function showStep(n, jump) {
+      if (jump) { // start from the end of the step before, without replaying it
+        screen.classList.add('cut');
+        setStage(n - 1);
+        screen.getBoundingClientRect();
+        screen.classList.remove('cut');
+      }
+      step = n;
+      setStage(n);
+      steps.forEach((button, i) => {
+        button.classList.toggle('done', i + 1 < n);
+        if (i + 1 === n) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+        captions[i].classList.toggle('on', i + 1 === n);
+      });
+      renderPlayer();
+    }
+
+    steps.forEach((button, i) => button.addEventListener('click', () => {
+      paused = false;
+      playing = i + 1 === steps.length && !reducedMotion.matches; // the film plays, the other steps wait
+      showStep(i + 1, true);
+    }));
+
+    // Switch a part of the finished file off and on. A film that has ended starts again.
+    $$('.film-top button').forEach((button) => button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', on);
+      player.classList.toggle(`off-${button.dataset.part}`, !on);
+      if (!playing && !reducedMotion.matches) { playing = true; paused = false; showStep(steps.length, true); }
+    }));
+
+    playButton.addEventListener('click', () => {
+      if (playing) { paused = !paused; renderPlayer(); return; }
+      playing = true;
+      paused = false;
+      showStep(step === steps.length ? 1 : step, true);
+    });
+
+    // The bar under the current step is the clock
+    mux.addEventListener('animationend', (event) => {
+      if (event.animationName !== 'mux-time') return;
+      if (step < steps.length) { showStep(step + 1); return; }
+      playing = false;
+      renderPlayer();
+    });
+
+    if (!reducedMotion.matches) {
+      playButton.hidden = false;
+      renderPlayer();
+      let started = false;
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= 0.5;
+        if (visible && !started) { started = playing = true; showStep(1, true); }
+        renderPlayer();
+      }, { threshold: [0, 0.5] }).observe(mux);
+    }
+  }
+
   // ── Live GitHub numbers, cached for an hour ──────────────────────────────
   const REPO = 'https://api.github.com/repos/yaser01/mkv-muxing-batch-gui';
   const CACHE_KEY = 'mkv_stats_v2';
