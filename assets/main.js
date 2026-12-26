@@ -297,6 +297,80 @@
     });
   }
 
+  // ── How the MKV app works: plays once on arrival, and each step can be opened ──
+  if ('IntersectionObserver' in window) {
+    const mux = $('.mux');
+    const stage = $('.mux-stage');
+    const steps = $$('.mux-step');
+    const captions = $$('.mux-captions p');
+    const playButton = $('.mux-play');
+    $('.mux-controls').hidden = false;
+    let step = steps.length;
+    let playing = false;
+    let paused = false;
+    let visible = false;
+
+    const renderPlayer = () => {
+      mux.classList.toggle('playing', playing);
+      mux.classList.toggle('held', paused || !visible);
+      const action = playing ? (paused ? 'play' : 'pause') : (step === steps.length ? 'replay' : 'play');
+      playButton.dataset.icon = action;
+      playButton.dataset.i18nAriaLabel = `mux_${action}`;
+      playButton.setAttribute('aria-label', text()[`mux_${action}`]);
+    };
+
+    const setStage = (n) => steps.forEach((_, i) => stage.classList.toggle(`s${i + 1}`, i < n));
+
+    function showStep(n, jump) {
+      if (jump) { // start from the end of the step before, without replaying it
+        stage.classList.add('cut');
+        setStage(n - 1);
+        stage.getBoundingClientRect();
+        stage.classList.remove('cut');
+      }
+      step = n;
+      setStage(n);
+      steps.forEach((button, i) => {
+        button.classList.toggle('done', i + 1 < n);
+        if (i + 1 === n) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+        captions[i].classList.toggle('on', i + 1 === n);
+      });
+      renderPlayer();
+    }
+
+    steps.forEach((button, i) => button.addEventListener('click', () => {
+      playing = paused = false;
+      showStep(i + 1, true);
+    }));
+
+    playButton.addEventListener('click', () => {
+      if (playing) { paused = !paused; renderPlayer(); return; }
+      playing = true;
+      paused = false;
+      showStep(step === steps.length ? 1 : step, true);
+    });
+
+    // The bar under the current step is the clock
+    mux.addEventListener('animationend', (event) => {
+      if (event.animationName !== 'mux-time') return;
+      if (step < steps.length) { showStep(step + 1); return; }
+      playing = false;
+      renderPlayer();
+    });
+
+    if (!reducedMotion.matches) {
+      playButton.hidden = false;
+      renderPlayer();
+      let started = false;
+      new IntersectionObserver(([entry]) => {
+        visible = entry.intersectionRatio >= 0.5;
+        if (visible && !started) { started = playing = true; showStep(1, true); }
+        renderPlayer();
+      }, { threshold: [0, 0.5] }).observe(mux);
+    }
+  }
+
   // ── Live GitHub numbers, cached for an hour ──────────────────────────────
   const REPO = 'https://api.github.com/repos/yaser01/mkv-muxing-batch-gui';
   const CACHE_KEY = 'mkv_stats_v2';

@@ -176,16 +176,86 @@ body:has(.cards .g4:is(:hover,:focus-visible)) .dial-main .ring:not(.k4){opacity
 [dir=rtl] .diagram text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center} /* keep words readable */
 .diagram text{fill:var(--heading);font:600 14px Inter,sans-serif;text-anchor:middle}
 [dir=rtl] .diagram text{font-family:Cairo,Inter,sans-serif}
-.diagram .file{font-size:21px}
 .box{fill:var(--surface-2)}
 .box-main{fill:var(--accent)}
 .diagram .on-main{fill:var(--on-accent)}
 .link{fill:none;stroke:var(--t1);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 2;transition:stroke-dashoffset .55s var(--ease-in-out)}
 .s2{transition-duration:.35s;transition-delay:.45s}
 .s3{transition-duration:.35s;transition-delay:.72s}
-.m2{transition-delay:.12s}.m3{transition-delay:.21s}.m4{transition-delay:.27s}
 /* main.js adds .waiting below the fold and removes it on arrival, so nothing is hidden without JavaScript */
 .waiting .link{stroke-dashoffset:1;opacity:0}
+
+/* ── How the MKV app works ────────────────────────────────────────────────── */
+/* .s1 to .s4 add up: each step keeps what the earlier ones did */
+.mux{--gap:8px;--row:40px;--merge:.45s;margin-top:28px;padding:26px;border-radius:14px;background:var(--surface)}
+.mux-stage{display:grid;gap:var(--gap)}
+.mux-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.25fr) minmax(0,1fr) 38px;column-gap:var(--gap);height:var(--row)}
+.mux-head{height:auto;color:var(--muted);font-size:14px;line-height:1.5}
+.slot{position:relative;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
+.chip{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:var(--c);color:#060913;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;opacity:0;transform:translateY(-14px)}
+.chip>*{grid-area:1/1}
+.chip>b{font-weight:600;opacity:0}
+.video{--c:var(--t1);color:var(--on-accent)}
+.audio{--c:var(--t2)}
+.subtitles{--c:var(--t3)}
+.chapters{--c:var(--t4)}
+.mux-state{align-self:center;justify-self:end;width:26px;height:26px;overflow:visible;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hex{stroke:var(--line)}
+.hex.fill{fill:transparent;stroke:var(--accent);stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0}
+.tick,.up{stroke:var(--heading);stroke-width:2.2;opacity:0}
+
+/* 1: videos, 2: the other files, column by column */
+.s1 .video,.s2 .chip{opacity:1;transform:none;transition:opacity .25s,transform .5s var(--ease-out);transition-delay:calc(var(--col,0s) + var(--r)*90ms)}
+.s2 .audio{--col:.2s}.s2 .subtitles{--col:1s}.s2 .chapters{--col:1.8s}
+
+/* 3: "episode3.srt" sorts after "ep4.srt", so it starts one row too low */
+.mux-stage:not(.s3) .mux-row:nth-child(4) .subtitles{transform:translateY(calc(var(--row) + var(--gap)))}
+.mux-stage:not(.s3) .mux-row:nth-child(5) .subtitles{transform:translateY(calc(-1*(var(--row) + var(--gap))))}
+.mux-stage:not(.s2) .subtitles{opacity:0}
+.s3:not(.s4) .mux-row:is(:nth-child(4),:nth-child(5)) .subtitles{transition:transform .6s var(--ease-in-out) 1.5s}
+.mux-row:nth-child(4) .subtitles{z-index:1}
+.s3:not(.s4) .mux-row:nth-child(4) .subtitles{animation:mux-lift 2.3s .3s both}
+.s3:not(.s4) .up{animation:mux-press 2s .3s both;transform-origin:center}
+@keyframes mux-lift{15%,85%{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--heading)}}
+@keyframes mux-press{20%,48%{opacity:1;transform:none}54%{opacity:1;transform:translateY(-3px) scale(.86)}62%,85%{opacity:1;transform:none}}
+
+/* 4: the queue runs row by row, and each row closes up into one file */
+.s4 .mux-row{--start:calc(.3s + var(--r)*1.1s);--done:calc(var(--start) + .85s);column-gap:0;transition:column-gap var(--merge) var(--ease-in-out) var(--done)}
+.s4 .slot{box-shadow:none;transition:box-shadow 0s var(--done)}
+.s4 .chip{border-radius:0;transition:border-radius var(--merge) var(--done)}
+.s4 .chip.video{border-start-start-radius:8px;border-end-start-radius:8px}
+.s4 .chip.chapters{border-start-end-radius:8px;border-end-end-radius:8px}
+.s4 .chip>bdi{opacity:0;transition:opacity .2s var(--done)}
+.s4 .chip>b{opacity:1;transition:opacity .25s calc(var(--done) + .2s)}
+.s4 .hex.fill{stroke-dashoffset:0;opacity:1;fill:color-mix(in srgb,var(--accent) 30%,transparent);transition:stroke-dashoffset .85s linear var(--start),opacity 0s var(--start),fill .2s var(--done)}
+.s4 .tick{opacity:1;transition:opacity .2s var(--done)}
+.mux-head{position:relative}
+.mux-head b{position:absolute;inset-inline-start:0;color:var(--heading);font-weight:600;opacity:0}
+.s4 .mux-head{column-gap:var(--gap)}
+.s4 .mux-head span{opacity:0;transition:opacity .3s .3s}
+.s4 .mux-head b{opacity:1;transition:opacity .4s 5s}
+.mux-stage.cut *{transition:none!important;animation:none!important}
+
+.mux-captions{display:grid;margin-top:20px}
+.mux-captions p{grid-area:1/1;max-width:36em;color:var(--heading);font-size:18px;visibility:hidden}
+.mux-captions .on{visibility:visible}
+.mux-controls{display:flex;gap:16px;align-items:start;margin-top:12px}
+.mux-controls ol{flex:1;display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.mux-controls button{border:0;background:none;color:var(--muted)}
+.mux-step{display:grid;align-content:start;gap:8px;width:100%;min-height:48px;padding:10px 0 4px;border-radius:6px;font-size:15px;line-height:1.35;text-align:start}
+.mux-controls button:hover,.mux-step[aria-current]{color:var(--heading)}
+.bar{display:block;height:4px;overflow:hidden;border-radius:2px;background:var(--line)}
+.bar span{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+[dir=rtl] .bar span{transform-origin:right}
+.mux-step:is(.done,[aria-current]) .bar span{transform:none}
+.playing .mux-step[aria-current] .bar span{animation:mux-time var(--time) linear both}
+.held .mux-step[aria-current] .bar span{animation-play-state:paused}
+@keyframes mux-time{from{transform:scaleX(0)}}
+.mux-play{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:8px}
+.mux :is(.mux-controls,.mux-play)[hidden]{display:none}
+.mux-play svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mux-play path{display:none}
+.mux-play[data-icon=pause] .i-pause,.mux-play[data-icon=play] .i-play,.mux-play[data-icon=replay] .i-replay{display:inline}
 
 /* ── Services and skills ──────────────────────────────────────────────────── */
 .band{background:var(--surface)}
@@ -254,7 +324,14 @@ body:has(.cards .g4:is(:hover,:focus-visible)) .dial-main .ring:not(.k4){opacity
   .figures{gap:4px}
   .figure b{font-size:28px}
   .diagram{padding:18px 12px}
-  .mux text{font-size:21px}
+  .mux{--gap:5px;--row:38px;margin-inline:-8px;padding:18px 12px}
+  .mux-row{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.4fr) minmax(0,1fr) 28px}
+  .mux-state{width:22px;height:22px}
+  .mux-head{font-size:13px}
+  .chip{font-size:12px;letter-spacing:-.02em}
+  .mux-captions p{font-size:17px}
+  .mux-controls{gap:8px}
+  .mux-step{font-size:13px}
   .services{grid-template-columns:minmax(0,1fr);gap:24px}
   .skills>div{grid-template-columns:minmax(0,1fr)}
   .contact .wrap{padding-block:72px}

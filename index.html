@@ -294,18 +294,56 @@
                 <p class="figure"><b><bdi data-stat="stars" dir="ltr">671</bdi></b> <span data-plural="stars">GitHub stars</span></p>
               </div>
             </article>
-            <figure class="diagram">
-              <svg class="mux" viewBox="0 0 560 270" role="img" aria-label="Video, audio, subtitles and attachments merge into one MKV file." data-i18n-aria-label="mux_label">
-                <path class="link m1" pathLength="1" d="M140 40C250 40 270 133 380 133"/>
-                <rect class="box" x="0" y="18" width="140" height="44" rx="8"/><text x="70" y="45" data-i18n="mux_video">Video</text>
-                <path class="link m2" pathLength="1" d="M140 102C250 102 270 133 380 133"/>
-                <rect class="box" x="0" y="80" width="140" height="44" rx="8"/><text x="70" y="107" data-i18n="mux_audio">Audio</text>
-                <path class="link m3" pathLength="1" d="M140 164C250 164 270 133 380 133"/>
-                <rect class="box" x="0" y="142" width="140" height="44" rx="8"/><text x="70" y="169" data-i18n="mux_subtitles">Subtitles</text>
-                <path class="link m4" pathLength="1" d="M140 226C250 226 270 133 380 133"/>
-                <rect class="box" x="0" y="204" width="140" height="44" rx="8"/><text x="70" y="231" data-i18n="mux_attachments">Attachments</text>
-                <rect class="box-main" x="380" y="93" width="180" height="80" rx="12"/><text class="on-main file" x="470" y="140">movie.mkv</text>
-              </svg>
+            <!-- What the app does, in four steps. The markup is the finished state; main.js plays it from the start. -->
+            <figure class="mux" role="group" aria-label="How MKV Muxing Batch GUI works, in four steps" data-i18n-aria-label="mux_label">
+              <div class="mux-stage s1 s2 s3 s4" aria-hidden="true">
+                <div class="mux-row mux-head"><span data-i18n="mux_video">Video</span><span data-i18n="mux_audio">Audio</span><span data-i18n="mux_subtitles">Subtitles</span><span data-i18n="mux_chapters">Chapters</span><b data-i18n="mux_result">4 MKV videos, ready</b></div>
+                <div class="mux-row" style="--r:0">
+                  <span class="slot"><span class="chip video"><bdi dir="ltr">E01.mp4</bdi><b><bdi dir="ltr">E01.mkv</bdi></b></span></span>
+                  <span class="slot"><span class="chip audio"><bdi dir="ltr">ar1.m4a</bdi><b data-i18n="mux_audio">Audio</b></span></span>
+                  <span class="slot"><span class="chip subtitles"><bdi dir="ltr">ep1.srt</bdi><b data-i18n="mux_subtitles">Subtitles</b></span></span>
+                  <span class="slot"><span class="chip chapters"><bdi dir="ltr">ch1.xml</bdi><b data-i18n="mux_chapters">Chapters</b></span></span>
+                  <svg class="mux-state" viewBox="0 0 24 24"><path class="hex" d="M12 2 21 7v10l-9 5-9-5V7Z"/><path class="hex fill" pathLength="1" d="M12 2 21 7v10l-9 5-9-5V7Z"/><path class="tick" d="m8 12.3 2.8 2.7L16 9.7"/></svg>
+                </div>
+                <div class="mux-row" style="--r:1">
+                  <span class="slot"><span class="chip video"><bdi dir="ltr">E02.mp4</bdi><b><bdi dir="ltr">E02.mkv</bdi></b></span></span>
+                  <span class="slot"><span class="chip audio"><bdi dir="ltr">ar2.m4a</bdi><b data-i18n="mux_audio">Audio</b></span></span>
+                  <span class="slot"><span class="chip subtitles"><bdi dir="ltr">ep2.srt</bdi><b data-i18n="mux_subtitles">Subtitles</b></span></span>
+                  <span class="slot"><span class="chip chapters"><bdi dir="ltr">ch2.xml</bdi><b data-i18n="mux_chapters">Chapters</b></span></span>
+                  <svg class="mux-state" viewBox="0 0 24 24"><path class="hex" d="M12 2 21 7v10l-9 5-9-5V7Z"/><path class="hex fill" pathLength="1" d="M12 2 21 7v10l-9 5-9-5V7Z"/><path class="tick" d="m8 12.3 2.8 2.7L16 9.7"/></svg>
+                </div>
+                <div class="mux-row" style="--r:2">
+                  <span class="slot"><span class="chip video"><bdi dir="ltr">E03.mp4</bdi><b><bdi dir="ltr">E03.mkv</bdi></b></span></span>
+                  <span class="slot"><span class="chip audio"><bdi dir="ltr">ar3.m4a</bdi><b data-i18n="mux_audio">Audio</b></span></span>
+                  <span class="slot"><span class="chip subtitles"><bdi dir="ltr">episode3.srt</bdi><b data-i18n="mux_subtitles">Subtitles</b></span></span>
+                  <span class="slot"><span class="chip chapters"><bdi dir="ltr">ch3.xml</bdi><b data-i18n="mux_chapters">Chapters</b></span></span>
+                  <svg class="mux-state" viewBox="0 0 24 24"><path class="hex" d="M12 2 21 7v10l-9 5-9-5V7Z"/><path class="hex fill" pathLength="1" d="M12 2 21 7v10l-9 5-9-5V7Z"/><path class="tick" d="m8 12.3 2.8 2.7L16 9.7"/></svg>
+                </div>
+                <div class="mux-row" style="--r:3">
+                  <span class="slot"><span class="chip video"><bdi dir="ltr">E04.mp4</bdi><b><bdi dir="ltr">E04.mkv</bdi></b></span></span>
+                  <span class="slot"><span class="chip audio"><bdi dir="ltr">ar4.m4a</bdi><b data-i18n="mux_audio">Audio</b></span></span>
+                  <span class="slot"><span class="chip subtitles"><bdi dir="ltr">ep4.srt</bdi><b data-i18n="mux_subtitles">Subtitles</b></span></span>
+                  <span class="slot"><span class="chip chapters"><bdi dir="ltr">ch4.xml</bdi><b data-i18n="mux_chapters">Chapters</b></span></span>
+                  <svg class="mux-state" viewBox="0 0 24 24"><path class="hex" d="M12 2 21 7v10l-9 5-9-5V7Z"/><path class="hex fill" pathLength="1" d="M12 2 21 7v10l-9 5-9-5V7Z"/><path class="tick" d="m8 12.3 2.8 2.7L16 9.7"/><path class="up" d="M12 17V7m-4.5 4.5L12 7l4.5 4.5"/></svg>
+                </div>
+              </div>
+              <div class="mux-captions">
+                <p data-i18n="mux_text_videos">Pick a folder, and every episode gets its own row.</p>
+                <p data-i18n="mux_text_files">Audio, subtitles and chapters fill the rows in order. Their names don’t have to match the videos.</p>
+                <p data-i18n="mux_text_order">A subtitle landed in the wrong row? Move it up.</p>
+                <p class="on" data-i18n="mux_text_mux">Start the queue and walk away: 16 files become 4 MKV videos with everything inside.</p>
+              </div>
+              <div class="mux-controls" hidden>
+                <ol>
+                  <li><button type="button" class="mux-step done" style="--time:3s"><span class="bar"><span></span></span><span data-i18n="mux_step_videos">Videos</span></button></li>
+                  <li><button type="button" class="mux-step done" style="--time:5s"><span class="bar"><span></span></span><span data-i18n="mux_step_files">Other files</span></button></li>
+                  <li><button type="button" class="mux-step done" style="--time:4.5s"><span class="bar"><span></span></span><span data-i18n="mux_step_order">Order</span></button></li>
+                  <li><button type="button" class="mux-step" style="--time:6s" aria-current="step"><span class="bar"><span></span></span><span data-i18n="mux_step_mux">Mux</span></button></li>
+                </ol>
+                <button type="button" class="mux-play" aria-label="Replay" data-i18n-aria-label="mux_replay" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7Z"/><path class="i-replay" d="M4 12a8 8 0 1 0 2.6-5.9M6 2.5v4.200h4.200"/></svg>
+                </button>
+              </div>
             </figure>
           </section>
 
