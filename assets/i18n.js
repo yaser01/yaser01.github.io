@@ -134,7 +134,7 @@ window.i18nData = {
     skills_testing: "Unit and end-to-end tests, pytest, Playwright",
     skills_delivery: "Docker, Docker Compose, Git, Linux, GitHub Actions, GitLab CI, self-hosting on a VPS",
     cat_ai: "AI",
-    skills_ai: "Speech-to-text, AI API integration, Claude Code",
+    skills_ai: "Expert AI-assisted development with Claude Code, prompt engineering, AI API integration, speech-to-text",
     cat_analysis: "Analysis",
     skills_analysis: "Software requirements, technical documentation",
     // Contact
@@ -294,7 +294,7 @@ window.i18nData = {
     skills_testing: "اختبارات Unit وE2E، \u2066pytest, Playwright\u2069",
     skills_delivery: "\u2066Docker, Docker Compose, Git, Linux, GitHub Actions, GitLab CI\u2069، استضافة على سيرفر VPS",
     cat_ai: "الذكاء الاصطناعي",
-    skills_ai: "تحويل الصوت إلى نص، ربط واجهات AI بالتطبيقات، \u2066Claude Code\u2069",
+    skills_ai: "تطوير البرمجيات باحتراف مع Claude Code، هندسة الأوامر (Prompt\u00a0Engineering)، ربط واجهات AI بالتطبيقات، تحويل الصوت إلى نص",
     cat_analysis: "التحليل",
     skills_analysis: "تحليل متطلبات البرمجيات، التوثيق التقني",
     // Contact
