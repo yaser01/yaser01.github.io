@@ -4,7 +4,7 @@
 window.i18nData = {
   en: {
     // Page
-    meta_title: "Yasser Milato, CTO & Software Engineer",
+    meta_title: "Yasser Milato",
     meta_description: "Yasser Milato is CTO & Software Engineer at Asinnah. He builds backends, desktop apps and Telegram bots, from the first design to deployment.",
     skip_link: "Skip to content",
     nav_label: "Site sections",
@@ -164,7 +164,7 @@ window.i18nData = {
   },
   ar: {
     // Page
-    meta_title: "ياسر ميلاتو، مدير تقني ومهندس برمجيات",
+    meta_title: "ياسر ميلاتو",
     meta_description: "ياسر ميلاتو، المدير التقني ومهندس برمجيات في أسنّة. يبني أنظمة Backend وتطبيقات سطح مكتب وبوتات تيليغرام، من أول تصميم حتى النشر.",
     skip_link: "انتقل إلى المحتوى",
     nav_label: "أقسام الموقع",
