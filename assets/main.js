@@ -300,19 +300,21 @@
   // ── How the MKV app works: plays once on arrival, and each step can be opened ──
   if ('IntersectionObserver' in window) {
     const mux = $('.mux');
+    const screen = $('.mux-screen');
     const stage = $('.mux-stage');
+    const player = $('.mux-player');
     const steps = $$('.mux-step');
     const captions = $$('.mux-captions p');
     const playButton = $('.mux-play');
     $('.mux-controls').hidden = false;
-    let step = steps.length;
+    let step = 4; // the markup shows the muxed files
     let playing = false;
     let paused = false;
     let visible = false;
 
     const renderPlayer = () => {
       mux.classList.toggle('playing', playing);
-      mux.classList.toggle('held', paused || !visible);
+      mux.classList.toggle('held', paused || !visible || (step === steps.length && !playing));
       const action = playing ? (paused ? 'play' : 'pause') : (step === steps.length ? 'replay' : 'play');
       playButton.dataset.icon = action;
       playButton.dataset.i18nAriaLabel = `mux_${action}`;
@@ -323,10 +325,10 @@
 
     function showStep(n, jump) {
       if (jump) { // start from the end of the step before, without replaying it
-        stage.classList.add('cut');
+        screen.classList.add('cut');
         setStage(n - 1);
-        stage.getBoundingClientRect();
-        stage.classList.remove('cut');
+        screen.getBoundingClientRect();
+        screen.classList.remove('cut');
       }
       step = n;
       setStage(n);
@@ -340,8 +342,17 @@
     }
 
     steps.forEach((button, i) => button.addEventListener('click', () => {
-      playing = paused = false;
+      paused = false;
+      playing = i + 1 === steps.length && !reducedMotion.matches; // the film plays, the other steps wait
       showStep(i + 1, true);
+    }));
+
+    // Switch a part of the finished file off and on. A film that has ended starts again.
+    $$('.film-top button').forEach((button) => button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', on);
+      player.classList.toggle(`off-${button.dataset.part}`, !on);
+      if (!playing && !reducedMotion.matches) { playing = true; paused = false; showStep(steps.length, true); }
     }));
 
     playButton.addEventListener('click', () => {
