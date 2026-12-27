@@ -5,7 +5,7 @@ window.i18nData = {
   en: {
     // Page
     meta_title: "Yasser Milato",
-    meta_description: "Yasser Milato is CTO & Software Engineer at Asinnah. He builds backends, desktop apps and Telegram bots, from the first design to deployment.",
+    meta_description: "Yasser Milato (ياسر عبد الرؤوف ميلاتو) is CTO & Software Engineer at Asinnah. He builds backends, desktop apps and Telegram bots, from the first design to deployment.",
     skip_link: "Skip to content",
     nav_label: "Site sections",
     nav_work: "Work",
@@ -17,6 +17,7 @@ window.i18nData = {
     theme_to_dark: "Dark mode",
     // Hero
     hero_name: "Yasser Milato",
+    footer_name: "Yasser Milato",
     hero_role: "CTO & Software Engineer at Asinnah",
     hero_tagline: "I build backends, desktop apps and Telegram bots, from the first design to deployment.",
     hero_cta_work: "See my work",
@@ -165,7 +166,7 @@ window.i18nData = {
   ar: {
     // Page
     meta_title: "ياسر ميلاتو",
-    meta_description: "ياسر ميلاتو، المدير التقني ومهندس برمجيات في أسنّة. يبني أنظمة Backend وتطبيقات سطح مكتب وبوتات تيليغرام، من أول تصميم حتى النشر.",
+    meta_description: "ياسر عبد الرؤوف ميلاتو، المدير التقني ومهندس برمجيات في أسنّة. يبني أنظمة Backend وتطبيقات سطح مكتب وبوتات تيليغرام، من أول تصميم حتى النشر.",
     skip_link: "انتقل إلى المحتوى",
     nav_label: "أقسام الموقع",
     nav_work: "الأعمال",
@@ -177,6 +178,7 @@ window.i18nData = {
     theme_to_dark: "الوضع الداكن",
     // Hero
     hero_name: "ياسر ميلاتو",
+    footer_name: "ياسر عبد الرؤوف ميلاتو",
     hero_role: "المدير التقني ومهندس برمجيات في أسنّة",
     hero_tagline: "أبني أنظمة Backend وتطبيقات سطح مكتب وبوتات تيليغرام، من أول تصميم حتى النشر.",
     hero_cta_work: "شاهد أعمالي",
